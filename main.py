@@ -27,11 +27,15 @@ def main() -> int:
     if not line or line != line.strip():
         sys.stderr.write("entry line must be non-blank with no edge whitespace\n")
         return 1
+    if "\n" in line or "\r" in line:
+        sys.stderr.write("entry line must be a single line\n")
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not out_dir:
         sys.stderr.write("MAKEFUN_OUTPUT_DIR is not set\n")
         return 1
+    os.makedirs(out_dir, exist_ok=True)
 
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
